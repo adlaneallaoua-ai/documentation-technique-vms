@@ -1,0 +1,33 @@
+DOCUMENTATION TECHNIQUE VMS – application Android (projet Capacitor)
+=====================================================
+IMPORTANT : ce projet n'a pas pu être compilé ni testé sur Android dans mon environnement
+(pas d'Android SDK ni d'accès réseau). Il est prêt à construire, mais le premier essai peut
+demander un petit ajustement.
+
+OPTION A – sans rien installer (recommandé) : GitHub
+ 1. Créez un dépôt GitHub (privé) et envoyez-y tout le contenu de ce dossier.
+ 2. Onglet « Actions » > « Construire l'APK » > « Run workflow ».
+ 3. Au bout de quelques minutes, téléchargez « documentation-technique-vms-apk » (fichier app-debug.apk).
+ 4. Copiez l'APK sur le téléphone et installez-le (autoriser les sources inconnues).
+
+OPTION B – avec Android Studio
+ 1. Installez Node.js 20, Java 17 et Android Studio.
+ 2. Dans ce dossier :  npm install  puis  npx cap add android  puis  npx cap sync android
+ 3. npx cap open android > bouton « Run » (téléphone en mode développeur ou émulateur).
+
+UTILISATION
+ - « + Ajouter » : choisissez un PDF, indiquez marque, modèle, type, année.
+ - Les documents sont classés par marque > modèle > type, avec recherche, favoris, récents.
+ - Un appui ouvre le document dans le lecteur intégré (PDF.js) : zoom (+ / −), glissement
+   gauche/droite pour changer de page, saisie du numéro de page, mode nuit (🌙).
+ - ☰ : recherche dans le texte du document (code pièce, mot…) avec surlignage, et liste des marque-pages.
+ - ☆ : ajoute/retire un marque-page sur la page affichée. L'application reprend à la dernière page lue.
+ - Le bouton Retour d'Android ferme le lecteur.
+ - Les manuels Word doivent d'abord être exportés en PDF.
+
+NOTE : PDF.js est téléchargé par « npm install » (script scripts/copy-pdfjs.js) et copié dans www/lib.
+Il faut donc lancer « npm install » avant d'ouvrir le projet. Les PDF scannés (images sans texte) ne sont pas
+recherchables. Nécessite Android 7+ avec « Android System WebView » à jour.
+
+PERSONNALISER : nom et identifiant de l'application dans capacitor.config.json ;
+l'interface est dans www/index.html.
