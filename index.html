@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Documentation technique VMS</title>
+<meta name="claude:search" content="Application de lecture de manuels techniques de motos et de véhicules, du genre ReadEra. Bibliothèque classée par marque, modèle et type de document (manuel de production, catalogue de pièces, liste des couples). Import de PDF, favoris, récents, lecteur avec mode nuit. Style noir et rouge.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f3f3f4;--card:#fff;--fg:#111;--mut:#6b6b6b;--line:#ddd;--red:#e30613;--blk:#111;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0d0e;--card:#1a1a1c;--fg:#f2f2f2;--mut:#9a9a9a;--line:#333;--blk:#000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0d0e;--card:#1a1a1c;--fg:#f2f2f2;--mut:#9a9a9a;--line:#333;--blk:#000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.4 Arial,Helvetica,sans-serif}
+header{background:var(--blk);color:#fff;padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header h1{font-size:15px;margin:0;letter-spacing:.5px}header h1 b{color:var(--red)}
+.bar{flex:1;min-width:180px;display:flex;gap:8px}
+input,select{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0}
+header input{flex:1;border:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:9px 14px;background:var(--red);color:#fff;font-weight:700}
+button.g{background:transparent;color:inherit;border:1px solid var(--line);font-weight:400}
+main{max-width:1100px;margin:0 auto;padding:14px 16px 60px}
+.tabs{display:flex;gap:6px;margin-bottom:12px}.tabs button{background:var(--card);color:var(--fg);border:1px solid var(--line);font-weight:400}
+.tabs button.on{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+.flt{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:8px}
+.cnt{color:var(--mut);font-size:13px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer}
+.cov{background:var(--blk);color:#fff;height:110px;position:relative;display:flex;align-items:flex-end;padding:10px;border-left:10px solid var(--red)}
+.cov span{font-size:26px;font-weight:800;letter-spacing:1px}
+.cov i{position:absolute;top:8px;right:8px;font-style:normal;font-size:11px;background:var(--red);padding:2px 7px;border-radius:10px}
+.cb{padding:10px 12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cb b{font-size:14px}.cb small{color:var(--mut)}
+.row{display:flex;gap:6px;margin-top:auto;padding-top:6px}.row button{padding:6px 10px;font-size:13px}
+.st{font-size:20px;background:none;color:var(--fg);padding:2px 6px;border:0}.st.on{color:var(--red)}
+.empty{text-align:center;color:var(--mut);padding:50px 10px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}.ov.on{display:flex}
+.box{background:var(--card);border-radius:14px;padding:18px;width:100%;max-width:440px;display:grid;gap:10px;max-height:100%;overflow:auto}
+.box h2{margin:0;font-size:17px}label{font-size:12px;color:var(--mut);display:grid;gap:3px}
+.rd{position:fixed;inset:0;background:var(--bg);z-index:30;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.rd.on{display:flex}
+.rt{background:var(--blk);color:#fff;display:flex;gap:8px;align-items:center;padding:8px 12px}.rt b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.rt button{background:#2a2a2c;padding:7px 11px}
+.rb{justify-content:center}.rb input{width:64px;text-align:center;padding:6px}.rb span{font-size:13px}
+#vw{flex:1;overflow:auto;background:#777;padding:4px;text-align:center;-webkit-overflow-scrolling:touch}
+.pw{position:relative;display:inline-block}.pw canvas{display:block}#hl{position:absolute;left:0;top:0;pointer-events:none}
+.sh{position:absolute;left:0;right:0;bottom:0;max-height:72%;background:var(--card);border-radius:14px 14px 0 0;padding:12px;display:none;overflow:auto;box-shadow:0 -4px 20px rgba(0,0,0,.4)}.sh.on{display:block}
+.sh h3{margin:14px 0 6px;font-size:14px}.sh .it{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:8px 2px;font-size:13px;cursor:pointer}.sh .it b{color:var(--red);min-width:46px}.mut{color:var(--mut);font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>DOCUMENTATION TECHNIQUE <b>VMS</b></h1>
+<div class="bar"><input id="q" type="search" placeholder="Rechercher un titre, une marque, un modèle…"><button id="add">+ Ajouter</button></div>
+</header>
+<main>
+<div class="tabs" id="tabs"></div>
+<div class="flt"><select id="fb"></select><select id="fm"></select><select id="ft"></select><button class="g" id="rs">Réinitialiser</button></div>
+<div class="cnt" id="cnt"></div>
+<div class="grid" id="grid"></div>
+</main>
+
+<div class="ov" id="ov"><div class="box" id="box"></div></div>
+<div class="rd" id="rd">
+<div class="rt"><button id="bk">←</button><b id="rtt"></b><button id="bmk" title="Marque-page">☆</button><button id="mn" title="Recherche et marque-pages">☰</button><button id="nt" title="Mode nuit">🌙</button></div>
+<div id="vw"><div class="pw"><canvas id="cv"></canvas><canvas id="hl"></canvas></div></div>
+<div class="rt rb"><button id="pv">◀</button><input id="pn" type="number" min="1"><span id="pt"></span><button id="nx">▶</button><button id="zo">−</button><button id="zi">+</button></div>
+<div class="sh" id="sh"><div style="display:flex;gap:8px"><input id="sq" type="search" placeholder="Rechercher un code, un mot…" style="flex:1"><button class="g" id="sx">Fermer</button></div><div id="sr"></div><h3>Marque-pages</h3><div id="bl"></div></div>
+</div>
+<script src="lib/pdf.min.js"></script>
+<script>
+const TYPES=["Manuel de production","Catalogue de pièces","Liste des couples","Manuel d’atelier","Manuel utilisateur"];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let docs=[],tab="all",edit=null,url=null;
+const F={b:"",m:"",t:"",q:""};
+
+/* ---- stockage : métadonnées en localStorage, PDF en IndexedDB ---- */
+function load(){
+  try{docs=JSON.parse(localStorage.getItem("mp_docs")||"null")||null}catch(e){docs=null}
+  if(!docs)docs=[
+    {id:"s1",brand:"VMS Industrie",model:"RK200",type:TYPES[0],year:2026,title:"Manuel de production RK200"},
+    {id:"s2",brand:"VMS Industrie",model:"RK200",type:TYPES[2],year:2026,title:"Liste des couples de serrage RK200"},
+    {id:"s3",brand:"CFMOTO",model:"CF600UU",type:TYPES[0],year:2025,title:"Manuel de production CF600UU"},
+    {id:"s4",brand:"CFMOTO",model:"CF600UU",type:TYPES[1],year:2025,title:"Catalogue de pièces CF600UU"}];
+}
+function save(){try{localStorage.setItem("mp_docs",JSON.stringify(docs))}catch(e){}}
+const idb=()=>new Promise((ok,ko)=>{const r=indexedDB.open("mp_files",1);r.onupgradeneeded=()=>r.result.createObjectStore("f");r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
+async function fput(id,b){try{const d=await idb();return new Promise(ok=>{const t=d.transaction("f","readwrite");t.objectStore("f").put(b,id);t.oncomplete=()=>ok(true);t.onerror=()=>ok(false)})}catch(e){return false}}
+async function fget(id){try{const d=await idb();return new Promise(ok=>{const r=d.transaction("f").objectStore("f").get(id);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)})}catch(e){return null}}
+async function fdel(id){try{const d=await idb();d.transaction("f","readwrite").objectStore("f").delete(id)}catch(e){}}
+
+/* ---- affichage ---- */
+function opts(el,label,list,val){el.innerHTML=`<option value="">${label}</option>`+list.map(x=>`<option${x===val?" selected":""}>${esc(x)}</option>`).join("")}
+const uniq=a=>[...new Set(a)].sort((x,y)=>x.localeCompare(y,"fr"));
+function render(){
+  $("#tabs").innerHTML=[["all","Bibliothèque"],["rec","Récents"],["fav","Favoris"]].map(([k,l])=>`<button data-t="${k}" class="${tab===k?"on":""}">${l}</button>`).join("");
+  opts($("#fb"),"Toutes les marques",uniq(docs.map(d=>d.brand)),F.b);
+  opts($("#fm"),"Tous les modèles",uniq(docs.filter(d=>!F.b||d.brand===F.b).map(d=>d.model)),F.m);
+  opts($("#ft"),"Tous les types",TYPES,F.t);
+  let l=docs.filter(d=>(!F.b||d.brand===F.b)&&(!F.m||d.model===F.m)&&(!F.t||d.type===F.t)&&(!F.q||(d.title+d.brand+d.model+d.type).toLowerCase().includes(F.q)));
+  if(tab==="fav")l=l.filter(d=>d.fav);
+  if(tab==="rec")l=l.filter(d=>d.last).sort((a,b)=>b.last-a.last);
+  else l.sort((a,b)=>a.brand.localeCompare(b.brand)||a.model.localeCompare(b.model)||a.type.localeCompare(b.type));
+  $("#cnt").textContent=l.length+" document"+(l.length>1?"s":"")+(F.b||F.m||F.t||F.q?" (filtre actif)":"");
+  $("#grid").innerHTML=l.length?l.map(d=>`<div class="card" data-o="${d.id}"><div class="cov"><i>${d.file?"PDF":"À importer"}</i><span>${esc(d.model)}</span></div>
+  <div class="cb"><b>${esc(d.title)}</b><small>${esc(d.brand)} · ${esc(d.type)}${d.year?" · "+esc(d.year):""}</small>
+  <div class="row"><button class="g" data-e="${d.id}">Modifier</button><button class="st ${d.fav?"on":""}" data-f="${d.id}" title="Favori">${d.fav?"★":"☆"}</button></div></div></div>`).join("")
+  :`<div class="empty">Aucun document ici.<br>Utilisez « + Ajouter » pour importer un PDF.</div>`;
+}
+
+/* ---- fenêtre ajout / modification ---- */
+function form(id){
+  edit=id?docs.find(d=>d.id===id):null;const d=edit||{brand:F.b,model:F.m,type:F.t||TYPES[0],year:"",title:""};
+  $("#box").innerHTML=`<h2>${edit?"Modifier le document":"Ajouter un document"}</h2>
+  <label>Marque<input id="x1" list="lb" value="${esc(d.brand)}"></label><datalist id="lb">${uniq(docs.map(x=>x.brand)).map(b=>`<option value="${esc(b)}">`).join("")}</datalist>
+  <label>Modèle<input id="x2" list="lm" value="${esc(d.model)}"></label><datalist id="lm">${uniq(docs.map(x=>x.model)).map(b=>`<option value="${esc(b)}">`).join("")}</datalist>
+  <label>Type de document<select id="x3">${TYPES.map(t=>`<option${t===d.type?" selected":""}>${esc(t)}</option>`).join("")}</select></label>
+  <label>Année<input id="x4" type="number" value="${esc(d.year)}"></label>
+  <label>Titre (facultatif)<input id="x5" value="${esc(d.title)}"></label>
+  <label>Fichier PDF ${edit&&edit.file?"(déjà importé, laisser vide pour le conserver)":""}<input id="x6" type="file" accept="application/pdf,.pdf"></label>
+  <div id="er" style="color:var(--red);font-size:13px"></div>
+  <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+  <span>${edit?`<button class="g" id="xd">Supprimer</button>`:""}</span><span style="display:flex;gap:8px"><button class="g" id="xc">Annuler</button><button id="xs">Enregistrer</button></span></div>`;
+  $("#ov").classList.add("on");
+}
+async function submit(){
+  const b=$("#x1").value.trim(),m=$("#x2").value.trim(),t=$("#x3").value,y=$("#x4").value,f=$("#x6").files[0];
+  if(!b||!m){$("#er").textContent="Marque et modèle sont obligatoires.";return}
+  const d=edit||{id:"d"+Date.now(),fav:false};
+  Object.assign(d,{brand:b,model:m,type:t,year:y,title:$("#x5").value.trim()||t+" "+m});
+  if(f){if(!(await fput(d.id,f))){$("#er").textContent="Impossible d’enregistrer le fichier sur cet appareil.";return}d.file=true;d.size=f.size}
+  if(!edit)docs.push(d);save();$("#ov").classList.remove("on");render();
+}
+
+/* ---- lecteur PDF intégré (PDF.js) ---- */
+let pdf=null,cur=null,pg=1,zoom=1,rid=0,stok=0,hq="",task=null,txt={};
+async function open(id){
+  const d=docs.find(x=>x.id===id);if(!d)return;
+  const b=await fget(id);if(!b){form(id);$("#er").textContent="Importez d’abord le PDF de ce document.";return}
+  if(!window.pdfjsLib){$("#cnt").textContent="Lecteur indisponible : PDF.js est absent (voir LISEZMOI).";return}
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc="lib/pdf.worker.min.js";pdf=await pdfjsLib.getDocument({data:new Uint8Array(await b.arrayBuffer())}).promise}
+  catch(e){$("#cnt").textContent="PDF illisible : "+(e&&e.message||e);return}
+  cur=d;d.last=Date.now();txt={};zoom=1;hq="";stok++;save();
+  $("#rtt").textContent=d.title;$("#sq").value="";$("#sr").innerHTML="";bl();sheet(false);
+  $("#rd").classList.add("on");history.pushState({r:1},"");go(d.page||1);
+}
+function close(){if(!$("#rd").classList.contains("on"))return;$("#rd").classList.remove("on");try{pdf&&pdf.destroy()}catch(e){}pdf=null;cur=null;render()}
+async function go(n){
+  if(!pdf)return;pg=Math.min(Math.max(1,parseInt(n)||1),pdf.numPages);cur.page=pg;save();
+  $("#pn").value=pg;$("#pt").textContent="/ "+pdf.numPages;$("#bmk").textContent=(cur.bm||[]).includes(pg)?"★":"☆";
+  const my=++rid;if(task){try{task.cancel()}catch(e){}}
+  const p=await pdf.getPage(pg);if(my!==rid)return;
+  const box=$("#vw"),sc=(box.clientWidth-8)/p.getViewport({scale:1}).width*zoom,vp=p.getViewport({scale:sc}),r=window.devicePixelRatio||1;
+  for(const c of [$("#cv"),$("#hl")]){c.width=Math.floor(vp.width*r);c.height=Math.floor(vp.height*r);c.style.width=vp.width+"px";c.style.height=vp.height+"px"}
+  task=p.render({canvasContext:$("#cv").getContext("2d"),viewport:vp,transform:r!==1?[r,0,0,r,0,0]:null});
+  try{await task.promise}catch(e){return}
+  box.scrollTop=0;if(my===rid)hilite(p,vp,r);
+}
+async function hilite(p,vp,r){
+  const h=$("#hl"),g=h.getContext("2d");g.clearRect(0,0,h.width,h.height);if(!hq)return;
+  const tc=await p.getTextContent();g.fillStyle="rgba(255,214,0,.45)";
+  for(const it of tc.items){if(!it.str.toLowerCase().includes(hq))continue;
+    const m=pdfjsLib.Util.transform(vp.transform,it.transform),t=Math.hypot(m[2],m[3]);
+    g.fillRect(m[4]*r,(m[5]-t)*r,it.width*vp.scale*r,t*r)}
+}
+async function ptext(n){if(txt[n]!==undefined)return txt[n];const p=await pdf.getPage(n),tc=await p.getTextContent();return txt[n]=tc.items.map(i=>i.str).join(" ")}
+async function search(q){
+  q=q.toLowerCase().trim();hq=q;const my=++stok,out=$("#sr");
+  if(!q){out.innerHTML="";go(pg);return}
+  const res=[];
+  for(let n=1;n<=pdf.numPages&&res.length<200;n++){
+    if(n%5===1)out.innerHTML=`<p class="mut">Recherche… ${n}/${pdf.numPages}</p>`;
+    const t=await ptext(n);if(my!==stok||!pdf)return;
+    const i=t.toLowerCase().indexOf(q);if(i>=0)res.push([n,t.slice(Math.max(0,i-30),i+70)]);
+  }
+  out.innerHTML=res.length?`<p class="mut">${res.length} page(s) trouvée(s)</p>`+res.map(([n,t])=>`<div class="it" data-g="${n}"><b>p. ${n}</b><span>${esc(t)}</span></div>`).join(""):'<p class="mut">Aucun résultat.</p>';
+  go(pg);
+}
+function bl(){const l=(cur&&cur.bm)||[];$("#bl").innerHTML=l.length?l.map(n=>`<div class="it" data-g="${n}"><b>p. ${n}</b><span style="flex:1">Page ${n}</span><button class="g" data-x="${n}">✕</button></div>`).join(""):'<p class="mut">Aucun marque-page. Touchez ☆ pour en ajouter un.</p>'}
+function sheet(v){$("#sh").classList.toggle("on",v)}
+function zm(k){zoom=Math.min(4,Math.max(.5,zoom*k));go(pg)}
+
+/* ---- événements ---- */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-t],[data-e],[data-f],[data-o]");if(!t)return;
+  if(t.dataset.t){tab=t.dataset.t;render()}
+  else if(t.dataset.e)form(t.dataset.e);
+  else if(t.dataset.f){const d=docs.find(x=>x.id===t.dataset.f);d.fav=!d.fav;save();render()}
+  else open(t.dataset.o);
+});
+$("#add").onclick=()=>form();
+$("#q").oninput=e=>{F.q=e.target.value.toLowerCase().trim();render()};
+$("#fb").onchange=e=>{F.b=e.target.value;F.m="";render()};
+$("#fm").onchange=e=>{F.m=e.target.value;render()};
+$("#ft").onchange=e=>{F.t=e.target.value;render()};
+$("#rs").onclick=()=>{F.b=F.m=F.t=F.q="";$("#q").value="";render()};
+$("#bk").onclick=()=>history.back();
+window.addEventListener("popstate",close);
+$("#pv").onclick=()=>go(pg-1);$("#nx").onclick=()=>go(pg+1);
+$("#pn").onchange=e=>go(e.target.value);
+$("#zo").onclick=()=>zm(1/1.25);$("#zi").onclick=()=>zm(1.25);
+$("#mn").onclick=()=>{sheet(true);$("#sq").focus()};$("#sx").onclick=()=>sheet(false);
+$("#sq").onkeydown=e=>{if(e.key==="Enter")search(e.target.value)};
+$("#bmk").onclick=()=>{if(!cur)return;const l=cur.bm=cur.bm||[],i=l.indexOf(pg);i>=0?l.splice(i,1):l.push(pg);l.sort((a,b)=>a-b);save();bl();$("#bmk").textContent=i>=0?"☆":"★"};
+$("#sh").addEventListener("click",e=>{
+  const x=e.target.closest("[data-x]");if(x){const l=cur.bm,i=l.indexOf(+x.dataset.x);if(i>=0)l.splice(i,1);save();bl();$("#bmk").textContent=l.includes(pg)?"★":"☆";return}
+  const g=e.target.closest("[data-g]");if(g){go(+g.dataset.g);sheet(false)}});
+let tx=0,ty=0;
+$("#vw").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+$("#vw").addEventListener("touchend",e=>{const c=e.changedTouches[0],dx=c.clientX-tx,dy=c.clientY-ty;if(zoom<=1&&Math.abs(dx)>70&&Math.abs(dy)<50)go(pg+(dx<0?1:-1))},{passive:true});
+$("#nt").onclick=()=>{const c=$("#cv");c.style.filter=c.style.filter?"":"invert(1) hue-rotate(180deg)"};
+$("#box").addEventListener("click",e=>{
+  const i=e.target.id;
+  if(i==="xc")$("#ov").classList.remove("on");
+  if(i==="xs")submit();
+  if(i==="xd"){e.target.outerHTML=`<span style="display:flex;gap:6px;align-items:center;font-size:13px">Confirmer ? <button id="xy">Oui, supprimer</button></span>`}
+  if(i==="xy"){docs=docs.filter(d=>d!==edit);fdel(edit.id);save();$("#ov").classList.remove("on");render()}
+});
+load();render();
+</script>
+</body>
+</html>
